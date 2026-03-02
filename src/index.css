@@ -1,0 +1,247 @@
+@import url('https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800;900&family=Inter:wght@300;400;500;600;700;800&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    /* Amane Vibrant Color Scheme */
+    --amane-purple: #7c3aed;
+    --amane-purple-light: #a78bfa;
+    --amane-purple-dark: #5b21b6;
+    --amane-gold: #f59e0b;
+    --amane-gold-light: #fbbf24;
+    --amane-pink: #ec4899;
+    --amane-pink-light: #f472b6;
+    --amane-bg: #0f0a1e;
+    --amane-surface: #1a1033;
+    --amane-surface-light: #261545;
+    
+    --background: 260 60% 5%;
+    --foreground: 0 0% 100%;
+    --card: 260 50% 10%;
+    --card-foreground: 0 0% 100%;
+    --popover: 260 50% 10%;
+    --popover-foreground: 0 0% 100%;
+    --primary: 262 83% 58%;
+    --primary-foreground: 0 0% 100%;
+    --secondary: 260 40% 15%;
+    --secondary-foreground: 0 0% 100%;
+    --muted: 260 30% 20%;
+    --muted-foreground: 260 30% 70%;
+    --accent: 330 80% 60%;
+    --accent-foreground: 0 0% 100%;
+    --destructive: 0 84% 60%;
+    --destructive-foreground: 0 0% 100%;
+    --border: 260 30% 20%;
+    --input: 260 30% 20%;
+    --ring: 262 83% 58%;
+    --radius: 0.75rem;
+    
+    /* Animation Easings */
+    --ease-expo-out: cubic-bezier(0.16, 1, 0.3, 1);
+    --ease-elastic: cubic-bezier(0.68, -0.55, 0.265, 1.55);
+    --ease-smooth: cubic-bezier(0.4, 0, 0.2, 1);
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  
+  html {
+    scroll-behavior: smooth;
+  }
+  
+  body {
+    @apply bg-[#0f0a1e] text-white antialiased;
+    font-family: 'Inter', sans-serif;
+  }
+  
+  h1, h2, h3, h4, h5, h6 {
+    font-family: 'Outfit', sans-serif;
+    font-weight: 700;
+  }
+}
+
+@layer components {
+  .gradient-text {
+    @apply bg-clip-text text-transparent;
+    background-image: linear-gradient(135deg, var(--amane-purple), var(--amane-pink));
+  }
+  
+  .gradient-gold {
+    @apply bg-clip-text text-transparent;
+    background-image: linear-gradient(135deg, var(--amane-gold), var(--amane-gold-light));
+  }
+  
+  .gradient-purple-gold {
+    @apply bg-clip-text text-transparent;
+    background-image: linear-gradient(135deg, var(--amane-purple), var(--amane-gold));
+  }
+  
+  .glass-amane {
+    @apply backdrop-blur-xl;
+    background: rgba(26, 16, 51, 0.8);
+    border: 1px solid rgba(124, 58, 237, 0.2);
+  }
+  
+  .glow-purple {
+    box-shadow: 0 0 30px rgba(124, 58, 237, 0.4), 0 0 60px rgba(124, 58, 237, 0.2);
+  }
+  
+  .glow-gold {
+    box-shadow: 0 0 30px rgba(245, 158, 11, 0.4), 0 0 60px rgba(245, 158, 11, 0.2);
+  }
+  
+  .card-hover-amane {
+    @apply transition-all duration-500;
+  }
+  
+  .card-hover-amane:hover {
+    transform: translateY(-8px) scale(1.02);
+    box-shadow: 0 20px 40px rgba(124, 58, 237, 0.3);
+  }
+  
+  .btn-primary-amane {
+    @apply px-6 py-3 rounded-xl font-semibold text-white transition-all duration-300;
+    background: linear-gradient(135deg, var(--amane-purple), var(--amane-pink));
+  }
+  
+  .btn-primary-amane:hover {
+    transform: scale(1.05);
+    box-shadow: 0 10px 30px rgba(124, 58, 237, 0.5);
+  }
+  
+  .btn-secondary-amane {
+    @apply px-6 py-3 rounded-xl font-semibold text-white border-2 transition-all duration-300;
+    border-color: var(--amane-purple);
+    background: transparent;
+  }
+  
+  .btn-secondary-amane:hover {
+    background: var(--amane-purple);
+    transform: scale(1.05);
+  }
+  
+  .platform-badge {
+    @apply px-3 py-1 rounded-full text-xs font-medium transition-all duration-300;
+  }
+  
+  .platform-badge.netflix {
+    @apply bg-red-600 text-white;
+  }
+  
+  .platform-badge.crunchyroll {
+    @apply bg-orange-500 text-white;
+  }
+  
+  .platform-badge.funimation {
+    @apply bg-purple-600 text-white;
+  }
+  
+  .platform-badge.hulu {
+    @apply bg-green-500 text-white;
+  }
+  
+  .platform-badge.prime {
+    @apply bg-blue-500 text-white;
+  }
+  
+  .platform-badge.disney {
+    @apply bg-blue-700 text-white;
+  }
+  
+  .float-animation {
+    animation: float 4s ease-in-out infinite;
+  }
+  
+  @keyframes float {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-15px); }
+  }
+  
+  .pulse-glow-purple {
+    animation: pulseGlowPurple 2s ease-in-out infinite;
+  }
+  
+  @keyframes pulseGlowPurple {
+    0%, 100% { box-shadow: 0 0 20px rgba(124, 58, 237, 0.4); }
+    50% { box-shadow: 0 0 40px rgba(124, 58, 237, 0.7); }
+  }
+  
+  .gradient-shift {
+    background-size: 200% 200%;
+    animation: gradientShift 8s ease infinite;
+  }
+  
+  @keyframes gradientShift {
+    0% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+  }
+  
+  .shine-effect {
+    position: relative;
+    overflow: hidden;
+  }
+  
+  .shine-effect::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+    transition: left 0.6s ease;
+  }
+  
+  .shine-effect:hover::before {
+    left: 100%;
+  }
+  
+  .text-glow {
+    text-shadow: 0 0 20px rgba(124, 58, 237, 0.5), 0 0 40px rgba(124, 58, 237, 0.3);
+  }
+  
+  .grid-bg-amane {
+    background-image: 
+      linear-gradient(rgba(124, 58, 237, 0.05) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(124, 58, 237, 0.05) 1px, transparent 1px);
+    background-size: 40px 40px;
+  }
+}
+
+/* Scrollbar Styling */
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #0f0a1e;
+}
+
+::-webkit-scrollbar-thumb {
+  background: linear-gradient(180deg, #7c3aed, #ec4899);
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #7c3aed;
+}
+
+/* Reduced Motion Support */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+  
+  html {
+    scroll-behavior: auto;
+  }
+}
